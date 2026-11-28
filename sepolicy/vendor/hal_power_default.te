@@ -4,6 +4,9 @@ allow hal_power_default vendor_touchfeature_device:chr_file rw_file_perms;
 
 allow hal_power_default vendor_sysfs_kgsl:lnk_file rw_file_perms;
 
+allow hal_power_default self:global_capability_class_set sys_nice;
+allow hal_power_default platform_app:process setsched;
+
 allow hal_power_default {
   vendor_sysfs_devfreq
   vendor_sysfs_msm_subsys

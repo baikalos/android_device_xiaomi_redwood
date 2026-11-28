@@ -55,9 +55,9 @@ vendor.audio.feature.audiozoom.enable=false
 vendor.audio.feature.battery_listener.enable=true
 vendor.audio.feature.compr_cap.enable=false
 vendor.audio.feature.compr_voip.enable=false
-vendor.audio.feature.compress_in.enable=true
+vendor.audio.feature.compress_in.enable=false
 vendor.audio.feature.compress_meta_data.enable=true
-vendor.audio.feature.concurrent_capture.enable=true
+vendor.audio.feature.concurrent_capture.enable=false
 vendor.audio.feature.custom_stereo.enable=true
 vendor.audio.feature.deepbuffer_as_primary.enable=false
 vendor.audio.feature.display_port.enable=true
@@ -87,7 +87,7 @@ vendor.audio.feature.spkr_prot.enable=false
 vendor.audio.feature.src_trkn.enable=true
 vendor.audio.feature.ssrec.enable=true
 vendor.audio.feature.usb_offload.enable=true
-vendor.audio.feature.usb_offload_burst_mode.enable=true
+vendor.audio.feature.usb_offload_burst_mode.enable=false
 vendor.audio.feature.usb_offload_sidetone_volume.enable=false
 vendor.audio.feature.vbat.enable=true
 vendor.audio.feature.wsa.enable=false
@@ -101,6 +101,7 @@ vendor.audio.offload.passthrough=false
 vendor.audio.offload.track.enable=false
 vendor.audio.safx.pbe.enabled=false
 vendor.audio.usb.disable.sidetone=true
+vendor.audio.usb.enable.debug=true
 vendor.audio.use.sw.alac.decoder=true
 vendor.audio.use.sw.ape.decoder=true
 vendor.audio.use.sw.mpegh.decoder=true
@@ -111,7 +112,7 @@ vendor.audio_hal.period_size=192
 vendor.voice.path.for.pcm.voip=true
 
 # Audio hardware
-ro.hardware.audio.primary=redwood
+# ro.hardware.audio.primary=redwood
 
 # Bluetooth
 bluetooth.device.class_of_device=90,2,12
@@ -170,7 +171,7 @@ ro.crypto.dm_default_key.options_format.version=2
 ro.crypto.volume.metadata.method=dm-default-key
 
 # DPM
-persist.vendor.dpm.feature=1
+persist.vendor.dpm.feature=11
 persist.vendor.dpm.idletimer.mode=default
 persist.vendor.dpm.nsrm.bkg.evt=3955
 persist.vendor.dpmhalservice.enable=1
@@ -189,7 +190,6 @@ debug.sf.high_fps_late_sf_phase_offset_ns=-4000000
 debug.sf.auto_latch_unsignaled=0
 debug.sf.defer_refresh_rate_when_off=1
 debug.sf.treat_170m_as_sRGB=1
-debug.sf.set_idle_timer_ms=3000
 debug.sf.frame_rate_multiple_threshold=60
 persist.sys.sf.color_mode=0
 persist.sys.sf.color_saturation=1.0
@@ -312,3 +312,116 @@ vendor.sys.video.disable.ubwc=1
 
 # Zygote
 zygote.critical_window.minute=10
+
+#little
+#    9999999 - 0
+#    1651200 - 1
+#    1516800 - 2
+#    1324800 - 3
+#    1152000 - 4
+#    940800 - 5
+#    806400 - 6
+#    691200 - 7
+#    300000 - 8
+
+#big
+#    9999999 - 0
+#    2131200 - 1
+#    2054400 - 2
+#    1900800 - 3
+#    1651200 - 4
+#    1516800 - 5
+#    1344000 - 6
+#    1228800 - 7
+#    940800 - 8
+#    691200 - 9
+
+#plus
+#    9999999 - 0
+#    2400000 - 1
+#    2380800 - 2
+#    2208000 - 3
+#    2035200 - 4
+#    1862400 - 5
+#    1766400 - 6
+#    1516800 - 7
+#    1324800 - 8
+#    1056000 - 8
+#    806400 - 9
+
+#gpu
+
+persist.baikal.render.CPULittleClusterMaxFreq=0
+persist.baikal.render.CPUBigClusterMaxFreq=0
+persist.baikal.render.CPUBigPlusClusterMaxFreq=0
+persist.baikal.render.CPULittleClusterMinFreq=3
+persist.baikal.render.CPUBigClusterMinFreq=5
+persist.baikal.render.CPUBigPlusClusterMinFreq=7
+persist.baikal.render.GPUMinFreq=0
+persist.baikal.render.GPUMaxFreq=0
+
+persist.baikal.boost.CPULittleClusterMaxFreq=0
+persist.baikal.boost.CPUBigClusterMaxFreq=0
+persist.baikal.boost.CPUBigPlusClusterMaxFreq=0
+persist.baikal.boost.CPULittleClusterMinFreq=3
+persist.baikal.boost.CPUBigClusterMinFreq=5
+persist.baikal.boost.CPUBigPlusClusterMinFreq=7
+persist.baikal.boost.GPUMinFreq=2
+persist.baikal.boost.GPUMaxFreq=0
+persist.baikal.boost.TASchedtuneBoost=2
+
+persist.baikal.idle.CPULittleClusterMaxFreq=1
+persist.baikal.idle.CPUBigClusterMaxFreq=3
+persist.baikal.idle.CPUBigPlusClusterMaxFreq=5
+persist.baikal.idle.CPULittleClusterMinFreq=8
+persist.baikal.idle.CPUBigClusterMinFreq=9
+persist.baikal.idle.CPUBigPlusClusterMinFreq=9
+persist.baikal.idle.GPUMinFreq=2
+persist.baikal.idle.GPUMaxFreq=2
+persist.baikal.idle.TASchedtuneBoost=6
+
+persist.baikal.low.CPULittleClusterMaxFreq=1
+persist.baikal.low.CPUBigClusterMaxFreq=3
+persist.baikal.low.CPUBigPlusClusterMaxFreq=5
+persist.baikal.low.CPULittleClusterMinFreq=8
+persist.baikal.low.CPUBigClusterMinFreq=9
+persist.baikal.low.CPUBigPlusClusterMinFreq=9
+persist.baikal.low.GPUMinFreq=2
+persist.baikal.low.GPUMaxFreq=2
+persist.baikal.low.TASchedtuneBoost=6
+persist.baikal.low.CPULittleClusterCoreCtl=1
+persist.baikal.low.CPUBigClusterCoreCtl=1
+persist.baikal.low.CPUBigPlusClusterCoreCtl=1
+
+persist.baikal.fixed.CPULittleClusterMaxFreq=0
+persist.baikal.fixed.CPUBigClusterMaxFreq=0
+persist.baikal.fixed.CPUBigPlusClusterMaxFreq=0
+persist.baikal.fixed.CPULittleClusterMinFreq=3
+persist.baikal.fixed.CPUBigClusterMinFreq=7
+persist.baikal.fixed.CPUBigPlusClusterMinFreq=8
+persist.baikal.fixed.GPUMinFreq=1
+persist.baikal.fixed.GPUMaxFreq=0
+persist.baikal.fixed.TASchedtuneBoost=0
+
+persist.baikal.sustain.CPULittleClusterMaxFreq=2
+persist.baikal.sustain.CPUBigClusterMaxFreq=4
+persist.baikal.sustain.CPUBigPlusClusterMaxFreq=7
+persist.baikal.sustain.CPULittleClusterMinFreq=5
+persist.baikal.sustain.CPUBigClusterMinFreq=8
+persist.baikal.sustain.CPUBigPlusClusterMinFreq=8
+persist.baikal.sustain.GPUMinFreq=2
+persist.baikal.sustain.GPUMaxFreq=1
+persist.baikal.sustain.TASchedtuneBoost=2
+
+persist.baikal.inter.CPULittleClusterMaxFreq=0
+persist.baikal.inter.CPUBigClusterMaxFreq=0
+persist.baikal.inter.CPUBigPlusClusterMaxFreq=0
+persist.baikal.inter.CPULittleClusterMinFreq=8
+persist.baikal.inter.CPUBigClusterMinFreq=9
+persist.baikal.inter.CPUBigPlusClusterMinFreq=9
+persist.baikal.inter.GPUMinFreq=2
+persist.baikal.inter.GPUMaxFreq=0
+persist.baikal.inter.CPULittleClusterCoreCtl=1
+persist.baikal.inter.CPUBigClusterCoreCtl=1
+persist.baikal.inter.CPUBigPlusClusterCoreCtl=1
+persist.baikal.inter.TASchedtuneBoost=2

@@ -37,11 +37,11 @@ on early-init
     rm /data/system/package_cache
 
     # Disable UFS clock scaling
-    write /sys/bus/platform/devices/1d84000.ufshc/clkscale_enable 0
+    #write /sys/bus/platform/devices/1d84000.ufshc/clkscale_enable 0
     # Disable UFS auto_hibern8
-    write /sys/bus/platform/devices/1d84000.ufshc/auto_hibern8 0
+    #write /sys/bus/platform/devices/1d84000.ufshc/auto_hibern8 0
     # Disable UFS clock gating
-    write /sys/bus/platform/devices/1d84000.ufshc/clkgate_enable 0
+    #write /sys/bus/platform/devices/1d84000.ufshc/clkgate_enable 0
 
 on early-boot
     write /sys/class/drm/card0-DSI-1/status "detect"

@@ -1,0 +1,5 @@
+dontaudit kernel mnt_vendor_file:dir search;
+# allow kernel per_boot_file:file r_file_perms;
+
+dontaudit kernel kernel:system module_request;
+dontaudit kernel self:capability  { dac_read_search dac_override };
